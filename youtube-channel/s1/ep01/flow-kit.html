@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>1화 Flow 제작 키트</title>
+<meta name="claude:search" content="구글 Flow 무료 크레딧으로 45초 3D 애니메이션 쇼츠를 만드는 단계별 제작 키트. 캐릭터 이미지, 시작 장면, 영상 프롬프트를 복사 버튼으로 옮기고 완료한 항목을 체크한다. 어두운 복도 색의 촬영 콘티, 프롬프트 모음, 샷 리스트.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#16241f;color:#f1eee4;font:16px/1.6 "Noto Sans KR",sans-serif;overflow-x:clip}
+header{background:#c3182b;padding:36px max(5vw,16px) 30px}main{padding:8px max(5vw,16px) 60px}header>*,main>*{max-width:980px;margin-inline:auto}
+h1{font:700 clamp(30px,6vw,46px)/1.12 "Noto Sans KR",sans-serif;margin-block:0 12px}h2{font-size:25px;line-height:1.25;margin-block:44px 6px}h3{font-size:18px;margin:0}
+p{max-width:44em;margin-block:6px 12px}header p{margin-bottom:0}a{color:#ffd9a0}
+#bar{position:sticky;top:0;z-index:2;background:#16241f;padding:12px 0;display:flex;gap:14px;align-items:center;font-weight:700}#bar i{flex:1;height:12px;background:#30463e}#bar b{display:block;height:100%;background:#f3b562;width:0}
+article{padding:18px 0;border-top:1px solid #3c554b}article.ok{opacity:.55}.t{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}input{width:24px;height:24px;accent-color:#f3b562;flex:none}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border:0;background:#f3b562;color:#1b1408;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Consolas,monospace;background:#0d1714;padding:14px;margin:8px 0;user-select:text}small{font-size:14px;color:#c4d0c8}li{margin-bottom:6px}ol,ul{padding-left:22px}
+</style></head><body>
+<header><h1>무료 크레딧으로 1화 완성하기</h1><p>이미지 14장과 영상 12개를 만들면 됩니다. 하루 50크레딧으로 영상 5개씩, 최소 3일 걸립니다.</p></header>
+<main><div id="bar"><span id="n" role="status">0 / 26</span><i><b id="f"></b></i></div>
+<h2>시작 전 설정</h2><ol>
+<li><a href="https://labs.google/fx/tools/flow">Google Flow</a>에 로그인하고 새 프로젝트를 만듭니다.</li>
+<li>화면 비율은 <b>9:16</b>, 출력 개수는 <b>1개</b>로 맞춥니다.</li>
+<li>영상 모델은 <b>Veo 3.1 Lite, 8초</b>를 고릅니다. 생성 전에 표시되는 비용이 10크레딧인지 확인하세요.</li>
+<li>오후 11시~새벽 2시(한국 시간)는 무료 계정의 영상 생성이 막힐 수 있어 피합니다.</li></ol>
+<h2>캐릭터 2장</h2><p>YOU를 먼저 만들고, 그 이미지를 첨부한 채 THE MAN을 만듭니다. 얼굴이 마음에 들 때까지 여기서 고르세요.</p><div id="c"></div>
+<h2>시작 장면 12장</h2><p>괄호에 적힌 캐릭터 이미지를 첨부하고 만듭니다. 얼굴과 옷이 캐릭터 이미지와 같은지 확인하세요.</p><div id="s"></div>
+<h2>영상 12개</h2><p>같은 번호의 시작 장면을 start frame으로 넣고 만듭니다. 소리는 쓰지 않습니다.</p><div id="v"></div>
+<h2>다 만들면</h2><ul><li>영상 파일 이름을 <b>01.mp4~12.mp4</b>로 바꿔 Claude 대화에 올립니다.</li><li>자르기, 금액과 자막, 음성, 효과음, 선택지 화면은 Claude가 합칩니다.</li><li>한국 무료 계정의 영상에는 보이는 워터마크가 자동으로 들어갑니다. 지우지 말고 그대로 두세요.</li></ul>
+</main><script>{
+const S="Original stylized 3D animated feature film look, expressive rounded character design, soft skin, detailed fabric and hair, cinematic low-key lighting, cool blue night with one warm light, shallow depth of field, vertical 9:16. No text, no letters, no logos.";
+const Y="the same young man from the reference image (curly dark-brown hair, freckles, tired hazel eyes, moss-green knit sweater)",M="the same man from the reference image (dark cap, red varsity jacket with white sleeves)";
+const C=[["YOU (주인공)","Character sheet on a plain light-grey background: an adult man in his mid-20s, messy curly dark-brown hair, freckles, large tired hazel eyes, thick eyebrows, oversized moss-green knit sweater, grey sweatpants, white socks. Full body front view, three-quarter view, and a close-up portrait. Consistent face in every view."],["THE MAN (YOU 이미지 첨부)","Using the exact same face as the man in the reference image, make a character sheet on a plain light-grey background: he wears a dark navy baseball cap low over his eyes, a red varsity jacket with white sleeves and a blank chest, dark jeans, white sneakers, and a faint cold smile. Full body front view, three-quarter view, and a close-up portrait."]];
+const D=[
+["휴대폰 불빛에 깬 주인공 (YOU)",`${Y} sits up in bed in a dark bedroom, face lit by the phone in his hand, rain on the window behind him. Medium close-up.`,"He squints at the phone, then his eyes widen and he slowly pulls it closer. Subtle push-in."],
+["빈 휴대폰 화면 (YOU)",`Over-the-shoulder close-up of ${Y} holding a phone with a completely blank glowing pale-blue screen facing the camera, dark bedroom.`,"His thumb freezes above the blank screen. The phone trembles slightly. The screen stays blank. Slow push-in."],
+["의심하는 얼굴 (YOU)",`Extreme close-up of the face of ${Y}, lit by cold phone light, dark room.`,"His eyes dart left, then right. He swallows nervously. Then he flinches as light flashes on his face. Locked camera."],
+["은행 창구의 부부","A man and a woman in their 30s seen only from behind at a bank counter, large stacks of plain green cash between them and a stern clerk, warm lamp, dark wood interior.","The clerk pushes the stacks of cash toward the couple. They lean in greedily. Slow dolly forward."],
+["돈을 돌려주는 부부","The same couple seen from behind in a dim courtroom, an empty wooden table in front of them, a judge as a dark silhouette.","The couple's shoulders sink as an officer's hands slide the last stack of cash off the table. Slow dolly back."],
+["새벽의 빈 복도","Wide-angle doorbell camera view of an empty old apartment hallway at night, green walls, patterned carpet, one closed brown wooden door opposite, red emergency glow.","Fixed security camera. The ceiling light flickers. The door across the hall slowly opens a crack into darkness."],
+["트렁크를 끄는 남자 (THE MAN)",`Wide-angle doorbell camera view of the same green apartment hallway. ${M} walks backward out of the open door opposite, gripping the handle of a heavy old brown leather trunk.`,"Fixed security camera. He strains and drags the heavy trunk out of the doorway step by step."],
+["문을 보는 남자 (THE MAN)",`Doorbell camera view, green apartment hallway. ${M} stands beside the brown trunk, chest visible, head turned away.`,"He stops completely, then slowly turns his head and stares straight into the camera. His eyes emerge from the cap's shadow. Fixed camera."],
+["비어 있는 옷걸이 (YOU)",`Beside a front door at night, the hand of ${Y} reaches toward an empty brass coat hook on a wooden rail, a grey umbrella on the next hook, warm light under the door.`,"His fingers touch the empty hook and pause. Then the shadow of two feet moves across the light under the door."],
+["돌아가는 문고리 (YOU)",`${Y} stands with his back pressed against the inside of his front door, terrified, brass doorknob clearly visible beside him, warm light leaking under the door.`,"The doorknob slowly turns by itself. He freezes, holds his breath and looks down at it. Slow push-in."],
+["차가운 미소 (THE MAN)",`Close-up of ${M} facing the camera in a dark hallway, half his face in shadow, red and blue light in the background.`,"Red and blue light sweeps over his still face as a faint smile slowly appears. Slow push-in."],
+["돈 앞의 주인공 (YOU)",`${Y} sits at a dark table behind neat stacks of plain green cash, single hanging lamp, face half lit.`,"He stares at the cash, slowly reaches out, stops just before touching it, then looks up at the camera."]];
+let done={};try{done=JSON.parse(localStorage.getItem('v51-ep1')||'{}')}catch(e){}
+const P={},$=i=>document.getElementById(i),row=(id,t,p,sub)=>{P[id]=p;return `<article id="a-${id}"><div class="t"><label><input type="checkbox" id="k-${id}"><h3>${t}</h3></label><button id="b-${id}">복사</button></div>${sub?`<small>${sub}</small>`:''}<pre>${p}</pre></article>`};
+$('c').innerHTML=C.map((c,i)=>row('c'+i,c[0],S.replace('vertical 9:16','horizontal 16:9')+' '+c[1])).join('');
+$('s').innerHTML=D.map((d,i)=>row('s'+i,`${i+1}. ${d[0]}`,S+' '+d[1])).join('');
+$('v').innerHTML=D.map((d,i)=>row('v'+i,`${i+1}. ${d[0]}`,d[2]+' Keep the character design, clothing and lighting identical to the start frame. Natural weight and smooth motion. No text, no captions, no cuts.',i%5?'':`${Math.floor(i/5)+1}일차 시작`)).join('');
+const draw=()=>{const k=Object.keys(P),n=k.filter(i=>done[i]).length;k.forEach(i=>{$('k-'+i).checked=!!done[i];$('a-'+i).className=done[i]?'ok':''});$('n').textContent=`${n} / ${k.length}`;$('f').style.width=n/k.length*100+'%'};
+document.addEventListener('change',e=>{done[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem('v51-ep1',JSON.stringify(done))}catch(x){}draw()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const i=b.id.slice(2);try{await navigator.clipboard.writeText(P[i]);b.textContent='복사됨'}catch(x){getSelection().selectAllChildren($('a-'+i).querySelector('pre'));b.textContent='직접 복사하세요'}setTimeout(()=>b.textContent='복사',1800)});draw();
+}</script></body></html>

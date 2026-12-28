@@ -37,3 +37,10 @@ Original stylized 3D animated feature film look, expressive rounded character de
 5. 손가락·얼굴 변형, 글자 깨짐, 안전 영역 검수
 
 16컷 안팎이 필요하다. Kling 3.0 720p가 5초에 약 7크레딧이라는 외부 추정으로는 한 번에 약 112크레딧, 재생성을 포함해 약 200~250크레딧을 예상한다. 실제 차감은 생성 화면에서 확인한다.
+
+## 결정 변경: Google Flow 무료로 제작 (2026-12-28)
+- 유료 도구 대신 Google Flow 무료 계정을 쓴다. 하루 50크레딧, Veo 3.1 Lite 1개 10크레딧(4·6·8초, 720p).
+- 위 14컷을 영상 12개로 줄였다. 프롬프트는 flow-kit.html. 재생성 없이 3일.
+- Gemini API 무료 등급은 이미지·영상 생성을 지원하지 않으므로 Flow 화면에서 직접 만든다.
+- 한국 무료 계정 영상에는 보이는 워터마크가 자동으로 들어간다. 지우거나 가리지 않는다.
+- 출처: https://support.google.com/flow/answer/16526234 , https://support.google.com/flow/answer/16353333
