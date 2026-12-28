@@ -7,8 +7,8 @@
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:#16241f;color:#f1eee4;font:16px/1.6 "Noto Sans KR",sans-serif;overflow-x:clip}
 header{background:#c3182b;padding:36px max(5vw,16px) 30px}main{padding:8px max(5vw,16px) 60px}header>*,main>*{max-width:980px;margin-inline:auto}
-h1{font:700 clamp(30px,6vw,46px)/1.12 "Noto Sans KR",sans-serif;margin-block:0 12px}h2{font-size:25px;line-height:1.25;margin-block:44px 6px}h3{font-size:18px;margin:0}
-p{max-width:44em;margin-block:6px 12px}header p{margin-bottom:0}a{color:#ffd9a0}
+h1,p,li{word-break:keep-all}h1{font:700 clamp(30px,6vw,46px)/1.12 "Noto Sans KR",sans-serif;margin-block:0 12px}h2{font-size:25px;line-height:1.25;margin-block:44px 6px}h3{font-size:18px;margin:0}
+p{margin-block:6px 12px}header p{margin-bottom:0}a{color:#ffd9a0}
 #bar{position:sticky;top:0;z-index:2;background:#16241f;padding:12px 0;display:flex;gap:14px;align-items:center;font-weight:700}#bar i{flex:1;height:12px;background:#30463e}#bar b{display:block;height:100%;background:#f3b562;width:0}
 article{padding:18px 0;border-top:1px solid #3c554b}article.ok{opacity:.55}.t{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}input{width:24px;height:24px;accent-color:#f3b562;flex:none}
@@ -19,7 +19,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Cons
 <main><div id="bar"><span id="n" role="status">0 / 26</span><i><b id="f"></b></i></div>
 <h2>시작 전 설정</h2><ol>
 <li><a href="https://labs.google/fx/tools/flow">Google Flow</a>에 로그인하고 새 프로젝트를 만듭니다.</li>
-<li>화면 비율은 <b>9:16</b>, 출력 개수는 <b>1개</b>로 맞춥니다.</li>
+<li>화면 비율은 캐릭터 2장만 <b>16:9</b>, 나머지는 모두 <b>9:16</b>입니다. 출력 개수는 <b>1개</b>로 맞춥니다.</li>
 <li>영상 모델은 <b>Veo 3.1 Lite, 8초</b>를 고릅니다. 생성 전에 표시되는 비용이 10크레딧인지 확인하세요.</li>
 <li>오후 11시~새벽 2시(한국 시간)는 무료 계정의 영상 생성이 막힐 수 있어 피합니다.</li></ol>
 <h2>캐릭터 2장</h2><p>YOU를 먼저 만들고, 그 이미지를 첨부한 채 THE MAN을 만듭니다. 얼굴이 마음에 들 때까지 여기서 고르세요.</p><div id="c"></div>
