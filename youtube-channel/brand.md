@@ -17,7 +17,7 @@ interactive story, you decide, choose your own adventure, mystery series, pov st
 
 ## 비주얼
 - 검은 배경 + 강한 한 가지 조명. 노랑 #FFD23F(강조), 빨강 #E5263A(위기), 파랑 #1238B8 / 초록 #0A7A45(두 선택지)
-- 인물은 얼굴 없는 마네킹형 3D. 주인공의 얼굴은 보여주지 않는다.
+- 인물은 극장판 3D 애니메이션 스타일(부드러운 피부, 사실적인 옷감, 영화 조명). 주인공도 얼굴과 표정으로 연기한다. 상세는 s1/ep01/shots.md. 마네킹형 3D는 폐기 예정 시안이다.
 - 시즌 상징: 등번호 51의 빨간 재킷
 - 글꼴: Anton(자막), Inter(정보)
 
