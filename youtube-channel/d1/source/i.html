@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:P;font-weight:600;src:url(Pretendard-SemiBold.otf)}@font-face{font-family:P;font-weight:700;src:url(Pretendard-Bold.otf)}@font-face{font-family:P;font-weight:900;src:url(Pretendard-Black.otf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#F7F3E8;font-family:P;color:#1B1B1B}
+svg{position:absolute;left:0;top:0}text{font-family:P}
+#cap{position:absolute;left:70px;right:130px;top:1330px;text-align:center;font-size:58px;line-height:1.32;font-weight:700;white-space:pre-line;word-break:keep-all}
+#brand{position:absolute;left:70px;top:150px;font-size:36px;font-weight:900;border:4px solid #1B1B1B;padding:8px 20px}
+#src{position:absolute;left:70px;right:130px;top:1515px;text-align:center;font-size:29px;font-weight:600;color:#6a655a;white-space:pre-line;line-height:1.35}
+</style><body><svg id=s width=1080 height=1920></svg><div id=brand>본전계산서</div><div id=cap></div><div id=src></div><script>
+const G='#0B7A4B',R='#D43D2A',K='#1B1B1B',Br='#6B3F22',W='#FFFDF7';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),E=(t,s,d=.5)=>{let x=cl((t-s)/d);return 1-Math.pow(1-x,3)},BK=(t,s,d=.45)=>{let x=cl((t-s)/d);if(!x)return 0;return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const T=(x,y,s,z,o={})=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${o.w||900}" text-anchor="${o.a||'middle'}" fill="${o.f||K}" opacity="${o.o??1}">${s}</text>`;
+const g=(x,y,k,c,o=1)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${o}">${c}</g>`;
+const num=n=>Math.round(n).toLocaleString('ko-KR');
+const capsule=`<path d="M-95 -70 L95 -70 L62 70 Q55 95 25 95 L-25 95 Q-55 95 -62 70Z" fill="#7A2E3A"/><path d="M-95 -70 L-60 -70 L-38 95 L-45 92 Q-58 88 -62 70Z" fill="#9A4653"/><rect x="-122" y="-92" width="244" height="26" rx="13" fill="#5B1F2A"/>`;
+const bean=(x,y,a,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><ellipse rx="25" ry="17" fill="${Br}"/><path d="M-22 0 Q-8 -9 0 0 T22 0" stroke="#3A2010" stroke-width="4" fill="none"/></g>`;
+const cup=(f=1)=>`<path d="M-120 -80 H120 L98 95 Q94 115 70 115 H-70 Q-94 115 -98 95Z" fill="${W}" stroke="${K}" stroke-width="9"/><path d="M118 -45 q75 0 62 62 q-10 48 -76 46" fill="none" stroke="${K}" stroke-width="9"/><path d="M${-105+12*(1-f)} ${100-150*f} H${105-12*(1-f)} L92 92 Q88 104 70 104 H-70 Q-88 104 -92 92Z" fill="${Br}"/>`;
+const dripper=`<path d="M-140 -90 H140 L38 80 H-38Z" fill="${W}" stroke="${K}" stroke-width="9"/><path d="M-112 -72 H112 L70 -4 H-70Z" fill="${Br}"/><rect x="-95" y="80" width="190" height="20" rx="8" fill="${K}"/>`;
+const bag=`<path d="M-170 -210 H170 L185 230 Q185 250 165 250 H-165 Q-185 250 -185 230Z" fill="#C89B62"/><path d="M-170 -210 H170 L172 -150 H-172Z" fill="#A87C46"/><rect x="-115" y="-80" width="230" height="200" rx="14" fill="${W}"/>`;
+const drop=(n,cx,cy,t,t0,wd)=>{let s='';for(let i=0;i<n;i++){let r=Math.floor(i/wd),c=i%wd,x=cx+(c-(wd-1)/2)*56+(r%2?16:-8),y=cy-r*38,p=cl((t-t0-i*.06)/.3);if(p>0)s+=bean(x,y-(1-p*p)*420,i*47%180+(1-p)*90)}return s};
+const card=(x,y,w,h,f=W)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${f}" stroke="${K}" stroke-width="6"/>`;
+const receipt=(h)=>{let z='';for(let x=190;x<890;x+=35)z+=`L${x+17.5} ${300+h+22} L${x+35} ${300+h} `;return `<path d="M190 300 H890 V${300+h} ${''}" fill="none"/><path d="M190 300 V${300+h} ${z} V300Z" fill="${W}" stroke="${K}" stroke-width="5"/><rect x="160" y="282" width="760" height="26" rx="13" fill="${K}"/>`};
+const SC=[
+t=>{ // 가격 눈금
+ let v=cl((t-.15)/1.9);v=1-Math.pow(1-v,2);let n=20000+48000*v;return T(540,400,'원두 1kg 가격',64,{w:700})+T(540,560,num(n)+'원',150,{f:v>=1?R:K})+
+ g(300,960,.95,bag+T(0,40,'원두',78))+g(760,980,1.35*(1+.05*Math.sin(t*5)),capsule)+T(545,985,v>=1?'=':'?',130,{f:v>=1?R:K})+
+ (t>1.7?T(300,1275,'1잔 750원',58)+T(760,1275,'1잔 750원',58):'')+(t>2.3?`<g opacity="${E(t,2.3,.25)}"><rect x="215" y="640" width="650" height="100" rx="50" fill="${R}"/>${T(540,708,'여기서부터 캡슐이 이득',52,{f:'#fff'})}</g>`:'')},
+t=>g(540,560,1.9*BK(t,.05),capsule)+`<g opacity="${E(t,1.6,.3)}">${T(540,900,num(750*E(t,1.6,.8))+'원',170)}${T(540,965,'오리지널 캡슐 1개',42,{w:600,f:'#6a655a'})}</g>`+(t>3.7?drop(5,300,1190,t,3.7,5)+`<g opacity="${E(t,4.4,.3)}">${T(690,1200,'커피 5.3g',88,{f:Br})}</g>`:''),
+t=>card(100,310,410,860)+card(570,310,410,860)+g(305,470,.9,capsule)+g(775,480,.95,dripper)+drop(5,305,850,t,.1,5)+drop(10,775,850,t,1.3,5)+T(305,1010,'5.3g',100)+T(775,1010,num(11*E(t,1.7,.7))+'g',100,{f:Br})+T(305,1090,'캡슐 1개',42,{w:600})+T(775,1090,'드립 200ml',42,{w:600})+(t>2.95?`<g transform="translate(540 700) scale(${BK(t,2.95)}) rotate(-7)"><circle r="96" fill="${R}"/>${T(0,24,'2배',76,{f:'#fff'})}</g>`:''),
+t=>g(240,620,.92*BK(t,.0),bag+T(0,10,'1kg',72)+T(0,75,'22,650원',46,{w:700}))+`<g opacity="${E(t,2.2,.3)}">${T(690,500,'22,650원',72)}${T(690,585,'÷ 1,000g × 11g',60,{w:700,f:'#6a655a'})}<rect x="500" y="625" width="380" height="7" fill="${K}"/></g>`+(t>5.7?`<g opacity="${E(t,5.7,.25)}">${T(700,775,'약 250원',110,{f:G})}</g>`:'')+g(540,1080,1.1,cup(E(t,2.5,2.8))),
+t=>{let a=E(t,.1,.6),n=E(t,2.4,1.1);return `<rect x="170" y="${1120-620*a}" width="290" height="${620*a}" rx="16" fill="#7A2E3A"/><rect x="560" y="${1120-207*a}" width="290" height="${207*a}" rx="16" fill="${G}"/>`+T(315,1190,'캡슐',52)+T(705,1190,'원두',52)+T(315,590,'750원',74,{f:'#fff',o:a})+T(705,1035,'250원',74,{f:'#fff',o:a})+(t>.5?`<g opacity="${E(t,.5,.3)}"><path d="M705 520 V890 M675 550 L705 520 L735 550 M675 860 L705 890 L735 860" stroke="${R}" stroke-width="9" fill="none"/>${T(705,470,'차이 500원',62,{f:R})}</g>`:'')+(t>2.4?`<g>${`<rect x="130" y="280" width="800" height="120" rx="60" fill="${K}"/>`}${T(530,364,'하루 1잔 × 365일 = 약 '+Math.round(18*n)+'만 원',56,{f:'#fff'})}</g>`:'')},
+t=>{let l=[['캡슐 1잔','750원'],['원두 1잔','약 250원'],['갈고 내리는 수고','?원']],h=840*E(t,0,1.1),s=receipt(h);if(h>120)s+=T(540,395,'본전계산서',62);l.forEach((r,i)=>{if(h>230+i*110)s+=T(245,540+i*110,r[0],50,{a:'start',w:700})+T(835,540+i*110,r[1],54,{a:'end'})});if(h>520)s+=`<path d="M245 815 H835" stroke="${K}" stroke-width="5" stroke-dasharray="16 12"/>`;
+ const row=(y,c,l,t0)=>t>t0-.9||0?`<g opacity="${E(t,t0-.9,.25)}">${T(245,y,c,52,{a:'start',w:700})}</g>`+(t>t0?g(715,y-18,BK(t,t0,.3),`<g transform="rotate(-4)"><rect x="-120" y="-50" width="240" height="100" rx="14" fill="${W}" stroke="${l=='캡슐'?'#7A2E3A':G}" stroke-width="8"/>${T(0,23,l,64,{f:l=='캡슐'?'#7A2E3A':G})}</g>`):''):'';
+ s+=row(920,'수고가 아까우면',"캡슐",4.6)+row(1050,'아깝지 않으면',"원두",5.5);return s},
+t=>{let s=T(540,430,'하루 몇 잔?',130);[1,2,3].forEach((n,i)=>{let k=BK(t,.3+i*.3);s+=g(225+i*300,740,.85*k,cup(1)+T(0,260,n+'잔',78)+T(0,335,'연 약 '+[18,37,55][i]+'만 원',44,{w:700,f:R}))});return s+T(540,1210,'캡슐과 원두의 1년 비용 차이',42,{w:600,f:'#6a655a',o:E(t,1.2)})}
+];
+const SRC=['드립 1잔 11g · 캡슐 1개 750원 기준','아르페지오 엑스트라 · 네스프레소 공식몰 2026.12.28','물 1L당 55g 기준 · 캡슐은 40ml 안팎으로 양이 다릅니다','쿠팡 판매 원두 1종 · 로우차트 조회 2026.12.28','머신·그라인더·필터 값 제외','머신·그라인더·필터 값 제외','AI 음성 사용 · 광고·협찬 아님'];
+let st,caps;window.init=(a,c)=>{st=a;caps=c};
+window.seek=t=>{let i=0;while(i<SC.length-1&&t>=st[i+1])i++;let u=t-st[i],o=i?E(u,0,.18):1;
+ s.innerHTML=`<defs><pattern id="d" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#dcd4c0"/></pattern></defs><rect width="1080" height="1920" fill="url(#d)"/><rect x="70" y="238" width="${940*t/st[SC.length]}" height="8" fill="${R}"/><g opacity="${o}" transform="translate(${(1-o)*60} 0)">${SC[i](u)}</g>`;
+ cap.textContent=caps[i];src.textContent=SRC[i]};
+</script>
