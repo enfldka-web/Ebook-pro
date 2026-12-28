@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf8>
+<link rel=stylesheet href="node_modules/@fontsource/anton/400.css"><link rel=stylesheet href="node_modules/@fontsource/inter/600.css"><link rel=stylesheet href="node_modules/@fontsource/inter/800.css">
+<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Inter;color:#fff}
+#gl{position:absolute;width:1080px;height:1920px}.o{position:absolute;inset:0;pointer-events:none}
+#vig{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.72) 100%),linear-gradient(transparent 55%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.75))}
+#gr{opacity:.09;mix-blend-mode:overlay}
+#cap{position:absolute;left:60px;right:130px;top:1215px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 104px/1.08 Anton;text-transform:uppercase;text-shadow:0 0 26px #000,0 5px 0 #000,0 -3px 0 #000,4px 0 0 #000,-4px 0 0 #000}
+#cap b{font-weight:400;color:#FFD23F}
+#tag{position:absolute;left:60px;top:150px;font:800 32px Inter;letter-spacing:3px}#tag i{font-style:normal;background:#E5263A;padding:6px 14px;margin-right:14px}
+#cam{font:600 34px "Courier New",monospace;text-shadow:0 2px 4px #000}#cam div{position:absolute}
+#rule{position:absolute;left:90px;right:150px;top:330px;background:#F2EAD3;color:#161616;padding:44px 48px;border-left:16px solid #E5263A;box-shadow:0 30px 80px #000}
+#rule h3{font:400 50px Anton;color:#E5263A;letter-spacing:2px;margin-bottom:20px}#rule p{font:800 45px/1.4 Inter}#rule small{font:600 25px Inter;color:#5c5544;display:block;margin-top:22px}
+#vote div{position:absolute;left:80px;right:150px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 170px/1 Anton;border:8px solid #fff}
+#vote span{font:800 36px Inter;margin-top:20px}
+</style><canvas id=gl width=720 height=1280></canvas><div id=vig class=o></div><canvas id=gr class=o width=540 height=960 style="width:1080px;height:1920px"></canvas>
+<div id=cam class=o><div style="left:60px;top:240px">● REC &nbsp;DOORBELL 4B</div><div id=ts style="left:60px;top:290px"></div><div class=o style="background:repeating-linear-gradient(transparent 0 5px,rgba(0,0,0,.18) 5px 8px)"></div></div>
+<div id=rule><h3>REAL RULE</h3><p id=r1>Bank error: $120,000</p><p id=r2>Sentence: 7 years’ probation</p><p id=r3>Paid back: $107,416</p><small>Pennsylvania, 2020 · Source: PennLive<br>The story is fiction. This case is real.</small></div>
+<div id=vote><div id=va style="top:330px;background:#1238B8">REPORT<span>…but he looks like you</span></div><div id=vb style="top:760px;background:#0A7A45">SILENT<span>…and keep the $84,000</span></div></div>
+<div id=tag><i>PART 1</i>PAID TO FORGET</div><div id=cap></div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module src=scene.js></script>
